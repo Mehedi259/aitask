@@ -34,12 +34,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final horizontalPadding = width * 0.06;
-    const maxContentWidth = 420.0;
+    final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFE8F4F8),
+      backgroundColor: const Color(0xFFE7F5FB),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -49,90 +47,93 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: maxContentWidth),
-              child: Padding(
-                padding:
-                EdgeInsets.symmetric(horizontal: horizontalPadding),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 20),
+        child: Center(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 20),
 
-                      // Logo
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF7AB8CC),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
-                            Icon(Icons.waves,
-                                size: 40, color: Colors.white),
-                            SizedBox(height: 4),
-                            Text(
-                              'LAMINAR',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                                letterSpacing: 1,
-                              ),
-                            ),
-                          ],
-                        ),
+                    /// Logo
+                    Image.asset(
+                      'assets/icons/authScreensLogo.png',
+                      width: 60,
+                      height: 60,
+                      errorBuilder: (_, __, ___) => const Icon(
+                        Icons.waves,
+                        size: 40,
+                        color: Colors.teal,
                       ),
+                    ),
 
-                      const SizedBox(height: 32),
+                    const SizedBox(height: 30),
 
-                      const Text(
-                        'Create your Free Account',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
+                    /// Title
+                    const Text(
+                      'Create your Free Account',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
                       ),
+                    ),
 
-                      const SizedBox(height: 28),
+                    const SizedBox(height: 40),
 
-                      _label('Email'),
-                      const SizedBox(height: 8),
-                      _textField(
-                        controller: _emailController,
-                        hintText: 'name@example.com',
-                        keyboardType: TextInputType.emailAddress,
+                    /// Email
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: const Text(
+                        'Email',
+                        style: TextStyle(fontWeight: FontWeight.w500),
                       ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: _inputDecoration('name@example.com'),
+                    ),
 
-                      const SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
-                      _label('Username'),
-                      const SizedBox(height: 8),
-                      _textField(
-                        controller: _usernameController,
-                        hintText: 'Bonnie Green',
+                    /// Username
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: const Text(
+                        'Username',
+                        style: TextStyle(fontWeight: FontWeight.w500),
                       ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      controller: _usernameController,
+                      decoration: _inputDecoration('Bonnie Green'),
+                    ),
 
-                      const SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
-                      _label('Password'),
-                      const SizedBox(height: 8),
-                      _textField(
-                        controller: _passwordController,
-                        hintText: '••••••••••',
-                        obscureText: _obscurePassword,
+                    /// Password
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: const Text(
+                        'Password',
+                        style: TextStyle(fontWeight: FontWeight.w500),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      controller: _passwordController,
+                      obscureText: _obscurePassword,
+                      decoration: _inputDecoration('••••••••').copyWith(
                         suffixIcon: IconButton(
                           icon: Icon(
                             _obscurePassword
                                 ? Icons.visibility_off
                                 : Icons.visibility,
-                            color: Colors.grey,
                           ),
                           onPressed: () {
                             setState(() {
@@ -141,156 +142,153 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           },
                         ),
                       ),
+                    ),
 
-                      const SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
-                      _label('Birth Date'),
-                      const SizedBox(height: 8),
-
-                      _dropdown(
-                        value: _selectedDay,
-                        hint: 'Day',
-                        items: List.generate(
-                            31, (i) => (i + 1).toString()),
-                        onChanged: (v) => setState(() => _selectedDay = v),
+                    /// Birth Date
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: const Text(
+                        'Birth Date',
+                        style: TextStyle(fontWeight: FontWeight.w500),
                       ),
+                    ),
+                    const SizedBox(height: 8),
 
-                      const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      value: _selectedDay,
+                      decoration: _inputDecoration('Day'),
+                      hint: const Text('Day'),
+                      items: List.generate(31, (i) => (i + 1).toString())
+                          .map((item) => DropdownMenuItem(
+                        value: item,
+                        child: Text(item),
+                      ))
+                          .toList(),
+                      onChanged: (v) => setState(() => _selectedDay = v),
+                    ),
 
-                      _dropdown(
-                        value: _selectedMonth,
-                        hint: 'Month',
-                        items: const [
-                          'January',
-                          'February',
-                          'March',
-                          'April',
-                          'May',
-                          'June',
-                          'July',
-                          'August',
-                          'September',
-                          'October',
-                          'November',
-                          'December',
-                        ],
-                        onChanged: (v) =>
-                            setState(() => _selectedMonth = v),
-                      ),
+                    const SizedBox(height: 12),
 
-                      const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      value: _selectedMonth,
+                      decoration: _inputDecoration('Month'),
+                      hint: const Text('Month'),
+                      items: const [
+                        'January',
+                        'February',
+                        'March',
+                        'April',
+                        'May',
+                        'June',
+                        'July',
+                        'August',
+                        'September',
+                        'October',
+                        'November',
+                        'December',
+                      ]
+                          .map((item) => DropdownMenuItem(
+                        value: item,
+                        child: Text(item),
+                      ))
+                          .toList(),
+                      onChanged: (v) => setState(() => _selectedMonth = v),
+                    ),
 
-                      _dropdown(
-                        value: _selectedYear,
-                        hint: 'Year',
-                        items: List.generate(
-                          100,
-                              (i) => (DateTime.now().year - i).toString(),
+                    const SizedBox(height: 12),
+
+                    DropdownButtonFormField<String>(
+                      value: _selectedYear,
+                      decoration: _inputDecoration('Year'),
+                      hint: const Text('Year'),
+                      items: List.generate(
+                        100,
+                            (i) => (DateTime.now().year - i).toString(),
+                      )
+                          .map((item) => DropdownMenuItem(
+                        value: item,
+                        child: Text(item),
+                      ))
+                          .toList(),
+                      onChanged: (v) => setState(() => _selectedYear = v),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    /// Terms Checkbox
+                    Row(
+                      children: [
+                        Checkbox(
+                          value: _acceptTerms,
+                          activeColor: const Color(0xFF4BB485),
+                          onChanged: (v) =>
+                              setState(() => _acceptTerms = v ?? false),
                         ),
-                        onChanged: (v) =>
-                            setState(() => _selectedYear = v),
-                      ),
-
-                      const SizedBox(height: 24),
-
-                      Row(
-                        children: [
-                          Checkbox(
-                            value: _acceptTerms,
-                            activeColor: const Color(0xFF5BA896),
-                            onChanged: (v) =>
-                                setState(() => _acceptTerms = v ?? false),
-                          ),
-                          Expanded(
-                            child: GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  _acceptTerms = !_acceptTerms;
-                                });
-                              },
-                              child: RichText(
-                                text: TextSpan(
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.grey[700],
-                                  ),
-                                  children: const [
-                                    TextSpan(text: 'I accept the '),
-                                    TextSpan(
-                                      text: 'Terms and Conditions',
-                                      style: TextStyle(
-                                        color: Color(0xFF4A90E2),
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ],
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                _acceptTerms = !_acceptTerms;
+                              });
+                            },
+                            child: RichText(
+                              text: const TextSpan(
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.black87,
                                 ),
+                                children: [
+                                  TextSpan(text: 'I accept the '),
+                                  TextSpan(
+                                    text: 'Terms and Conditions',
+                                    style: TextStyle(
+                                      color: Colors.blue,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 24),
-
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: ElevatedButton(
-                          onPressed: _acceptTerms
-                              ? () {
-                            context.pushNamed(
-                                RoutePath.createAccountOtp);
-                          }
-                              : null,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF5BA896),
-                            disabledBackgroundColor: Colors.grey[300],
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            elevation: 0,
-                          ),
-                          child: const Text(
-                            'Create account',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
                             ),
                           ),
                         ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    /// Create Account Button
+                    SizedBox(
+                      width: double.infinity,
+                      height: 45,
+                      child: ElevatedButton(
+                        onPressed: _acceptTerms
+                            ? () {
+                          context.pushNamed(RoutePath.createAccountOtp);
+                        }
+                            : null,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF4BB485),
+                          disabledBackgroundColor: Colors.grey[300],
+                        ),
+                        child: const Text('Create account'),
                       ),
+                    ),
 
-                      const SizedBox(height: 16),
+                    const SizedBox(height: 16),
 
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Already have an account? ',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey[700],
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: () => context.pop(),
-                            child: const Text(
-                              'Log in',
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Color(0xFF4A90E2),
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
+                    /// Login Link
+                    GestureDetector(
+                      onTap: () => context.pop(),
+                      child: const Text(
+                        'Already have an account? Log in',
+                        style: TextStyle(color: Colors.blue),
                       ),
+                    ),
 
-                      const SizedBox(height: 40),
-                    ],
-                  ),
+                    const SizedBox(height: 40),
+                  ],
                 ),
               ),
             ),
@@ -300,77 +298,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     );
   }
 
-  // ---------- reusable widgets ----------
-
-  Widget _label(String text) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: Colors.black87,
-        ),
+  InputDecoration _inputDecoration(String hint) {
+    return InputDecoration(
+      hintText: hint,
+      filled: true,
+      fillColor: const Color(0xFFF9FAFB),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
       ),
-    );
-  }
-
-  Widget _textField({
-    required TextEditingController controller,
-    required String hintText,
-    bool obscureText = false,
-    TextInputType? keyboardType,
-    Widget? suffixIcon,
-  }) {
-    return TextFormField(
-      controller: controller,
-      obscureText: obscureText,
-      keyboardType: keyboardType,
-      decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: TextStyle(color: Colors.grey[400]),
-        filled: true,
-        fillColor: Colors.white,
-        suffixIcon: suffixIcon,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
-        contentPadding:
-        const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      ),
-    );
-  }
-
-  Widget _dropdown({
-    required String? value,
-    required String hint,
-    required List<String> items,
-    required ValueChanged<String?> onChanged,
-  }) {
-    return DropdownButtonFormField<String>(
-      value: value,
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: Colors.white,
-        contentPadding:
-        const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
-      ),
-      hint: Text(hint, style: TextStyle(color: Colors.grey[400])),
-      items: items
-          .map(
-            (item) => DropdownMenuItem(
-          value: item,
-          child: Text(item),
-        ),
-      )
-          .toList(),
-      onChanged: onChanged,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
     );
   }
 }

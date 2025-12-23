@@ -1,5 +1,4 @@
 // lib/main.dart
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,6 +33,7 @@ class MyApp extends StatelessWidget {
             useMaterial3: true,
           ),
 
+          // GoRouter configuration
           routeInformationParser: AppRouter.route.routeInformationParser,
           routerDelegate: AppRouter.route.routerDelegate,
           routeInformationProvider: AppRouter.route.routeInformationProvider,

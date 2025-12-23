@@ -1,5 +1,4 @@
 // lib/presentation/screens/splash/splash.dart
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/routes/route_path.dart';
@@ -27,51 +26,54 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Screen size responsive
+    final size = MediaQuery.of(context).size;
+    final isSmallScreen = size.width < 360;
+    final logoSize = isSmallScreen ? 150.0 : (size.width * 0.42).clamp(160.0, 200.0);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFE8F4F8),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Logo Container
-            Container(
-              width: 180,
-              height: 180,
-              decoration: BoxDecoration(
-                color: const Color(0xFF7AB8CC),
-                borderRadius: BorderRadius.circular(30),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 20,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
+      backgroundColor: const Color(0xFFE6F5FB),
+      body: SafeArea(
+        child: SizedBox(
+          width: double.infinity,
+          height: double.infinity,
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  // Wave Icon
-                  Icon(
-                    Icons.waves,
-                    size: 80,
-                    color: Colors.white,
-                  ),
-                  SizedBox(height: 8),
-                  // App Name
-                  Text(
-                    'LAMINAR',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      letterSpacing: 2,
+                children: [
+                  // Logo Container - Responsive
+                  Container(
+                    width: logoSize,
+                    height: logoSize,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(32),
+                      child: Stack(
+                        children: [
+                          // Icon/Logo
+                          Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+
+                                Image.asset(
+                                  'assets/icons/splashLogo.png',
+                                  width: logoSize * 0.8,
+                                  height: logoSize * 0.8,
+                                  fit: BoxFit.cover,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

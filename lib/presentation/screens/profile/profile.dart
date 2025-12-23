@@ -1,4 +1,4 @@
-// lib/presentation/screens/profile/profile_responsive.dart
+// lib/presentation/screens/profile/profile.dart
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -24,7 +24,7 @@ class ProfileScreen extends StatelessWidget {
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black87),
-          onPressed: () => context.pop(),
+          onPressed: () => context.go('/${RoutePath.home}'),
         ),
         title: Text(
           'Profile',
@@ -218,7 +218,7 @@ class ProfileScreen extends StatelessWidget {
           ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
-              context.goNamed(RoutePath.login);
+              context.go('/${RoutePath.login}');
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.red,

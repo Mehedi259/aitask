@@ -9,60 +9,39 @@ class SubscriptionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    const maxContentWidth = 420.0;
-    final horizontalPadding = width * 0.06;
+    final size = MediaQuery.of(context).size;
+    final width = size.width;
+    final isSmallScreen = width < 360;
+
+    // Responsive values
+    final horizontalPadding = width > 600 ? 32.0 : 16.0;
+    final maxContentWidth = 402.0;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFE8F4F8),
+      backgroundColor: const Color(0xFFE7F5FB), // Figma exact color
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
-          onPressed: () => context.pop(),
-        ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-          child: Center(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: maxContentWidth),
+              constraints: BoxConstraints(maxWidth: maxContentWidth),
               child: Column(
                 children: [
-                  const SizedBox(height: 20),
+                  SizedBox(height: isSmallScreen ? 10 : 20),
 
-                  // Free Plan Card
+                  // Free Plan Card - Figma exact
                   _buildFreePlanCard(context),
 
-                  const SizedBox(height: 16),
+                  SizedBox(height: isSmallScreen ? 20 : 24),
 
-                  // Yearly Plan Banner
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFF59D),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: const Text(
-                      'Save 35% with yearly plan',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black87,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  // Pro Plan Card
+                  // Pro Plan Card with Banner - Figma exact
                   _buildProPlanCard(context),
 
-                  const SizedBox(height: 40),
+                  SizedBox(height: isSmallScreen ? 30 : 40),
                 ],
               ),
             ),
@@ -75,71 +54,109 @@ class SubscriptionScreen extends StatelessWidget {
   Widget _buildFreePlanCard(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
+        border: Border.all(
+          width: 1,
+          color: Colors.black.withOpacity(0.10),
+        ),
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: const [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            color: Color(0x28000000),
+            blurRadius: 6,
+            offset: Offset(0, 3),
+            spreadRadius: 0,
           ),
         ],
       ),
       child: Column(
         children: [
-          const Text(
-            'Free',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              Text('\$', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
-              SizedBox(width: 4),
-              Text('0', style: TextStyle(fontSize: 48, fontWeight: FontWeight.bold, height: 1)),
+          // Title & Price Section
+          Column(
+            children: [
+              const Text(
+                'Free',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Color(0xFF111928),
+                  fontSize: 24,
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w600,
+                  height: 1,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                '\$0',
+                style: TextStyle(
+                  color: Color(0xFF111928),
+                  fontSize: 48,
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w800,
+                  height: 1,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Forever',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: const Color(0xFF6B7280),
+                  fontSize: 16,
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w400,
+                  height: 1.50,
+                ),
+              ),
             ],
           ),
-          const SizedBox(height: 4),
-          Text(
-            'Forever',
-            style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+
+          const SizedBox(height: 32),
+
+          // Features List
+          Column(
+            children: [
+              _buildFeature('Create tasks & assaignments', true),
+              const SizedBox(height: 16),
+              _buildFeature('Basic calender view', true),
+              const SizedBox(height: 16),
+              _buildFeature('Up to 3 subjects', true),
+              const SizedBox(height: 16),
+              _buildFeature('Up to 20 tasks/month', true),
+              const SizedBox(height: 16),
+              _buildFeature('Limited AI suggestions', true),
+              const SizedBox(height: 16),
+              _buildFeature('Basic reminder', true),
+              const SizedBox(height: 16),
+              _buildFeature('Notes (limited storage)', true),
+            ],
           ),
-          const SizedBox(height: 24),
 
-          // Features
-          _buildFeature('Create tasks & assignments', true),
-          _buildFeature('Basic calender view', true),
-          _buildFeature('Up to 3 subjects', true),
-          _buildFeature('Up to 20 tasks/month', true),
-          _buildFeature('Limited AI suggestions', true),
-          _buildFeature('Basic reminder', true),
-          _buildFeature('Notes (limited storage)', true),
+          const SizedBox(height: 32),
 
-          const SizedBox(height: 24),
-
-          SizedBox(
+          // Continue Button
+          Container(
             width: double.infinity,
-            height: 48,
-            child: ElevatedButton(
-              onPressed: () => context.goNamed(RoutePath.home),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2C3E50),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            decoration: BoxDecoration(
+              color: const Color(0xFF1F2A37),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: InkWell(
+              onTap: () => context.goNamed(RoutePath.home),
+              child: const Center(
+                child: Text(
+                  'Continue Free',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w500,
+                    height: 1.50,
+                  ),
                 ),
-                elevation: 0,
-              ),
-              child: const Text(
-                'Continue Free',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white),
               ),
             ),
           ),
@@ -149,106 +166,213 @@ class SubscriptionScreen extends StatelessWidget {
   }
 
   Widget _buildProPlanCard(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF7B68EE), Color(0xFF9B7EDE)],
+    return Column(
+      children: [
+        // Yellow Banner - Figma exact
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(10),
+          decoration: const BoxDecoration(
+            color: Color(0xFFFFE591),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(8),
+              topRight: Radius.circular(8),
+            ),
+          ),
+          child: const Text(
+            'Save 35% with yearly plan',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 14,
+              fontFamily: 'Inter',
+              fontWeight: FontWeight.w400,
+              height: 1.05,
+            ),
+          ),
         ),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF7B68EE).withOpacity(0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
+
+        // Pro Plan Card with Gradient
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment(0.50, 0.00),
+              end: Alignment(0.50, 1.00),
+              colors: [Color(0xFF6661DC), Color(0xFFA681FF)],
+            ),
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(8),
+              bottomRight: Radius.circular(8),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Color(0x28000000),
+                blurRadius: 6,
+                offset: Offset(0, 3),
+                spreadRadius: 0,
+              ),
+            ],
           ),
-        ],
-      ),
-      child: Column(
-        children: [
-          const Text(
-            'Pro',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Column(
             children: [
-              const Text('\$', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.white)),
-              const SizedBox(width: 4),
-              const Text('4.99', style: TextStyle(fontSize: 48, fontWeight: FontWeight.bold, color: Colors.white, height: 1)),
-              const SizedBox(width: 4),
-              Padding(
-                padding: const EdgeInsets.only(top: 20),
-                child: Text(
-                  '/month',
-                  style: TextStyle(fontSize: 16, color: Colors.white.withOpacity(0.9)),
+              // Title & Price Section
+              Column(
+                children: [
+                  const Text(
+                    'Pro',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 24,
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w600,
+                      height: 1,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        const TextSpan(
+                          text: '\$4.99 ',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 48,
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w800,
+                            height: 1,
+                          ),
+                        ),
+                        TextSpan(
+                          text: '/month',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w600,
+                            height: 2.67,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'or \$39/year',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white.withOpacity(0.90),
+                      fontSize: 16,
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w600,
+                      height: 1.50,
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 32),
+
+              // Features List
+              Column(
+                children: [
+                  _buildFeature('Ultimate tasks & assaignments', false),
+                  const SizedBox(height: 16),
+                  _buildFeature('Ultimate AI planning', false),
+                  const SizedBox(height: 16),
+                  _buildFeature('Smart Daily & Weekly schedules', false),
+                  const SizedBox(height: 16),
+                  _buildFeature('Advanced reminder', false),
+                  const SizedBox(height: 16),
+                  _buildFeature('Calender auto-sync', false),
+                  const SizedBox(height: 16),
+                  _buildFeature('Priority customer support', false),
+                  const SizedBox(height: 16),
+                  _buildFeature('Notes + file uploads ( up to 10 gb)', false),
+                ],
+              ),
+
+              const SizedBox(height: 32),
+
+              // Upgrade Button
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF6C60E4),
+                  borderRadius: BorderRadius.circular(8),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x19000000),
+                      blurRadius: 6,
+                      offset: Offset(0, 3),
+                      spreadRadius: 0,
+                    ),
+                  ],
+                ),
+                child: InkWell(
+                  onTap: () => context.goNamed(RoutePath.home),
+                  child: const Center(
+                    child: Text(
+                      'Upgrade to Pro',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w500,
+                        height: 1.50,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 4),
-          Text('or \$39/year', style: TextStyle(fontSize: 14, color: Colors.white.withOpacity(0.9))),
-          const SizedBox(height: 24),
-
-          _buildFeature('Ultimate tasks & assignments', false),
-          _buildFeature('Ultimate AI planning', false),
-          _buildFeature('Smart Daily & Weekly schedules', false),
-          _buildFeature('Advanced reminder', false),
-          _buildFeature('Calender auto-sync', false),
-          _buildFeature('Priority customer support', false),
-          _buildFeature('Notes + file uploads ( up to 10 gb)', false),
-
-          const SizedBox(height: 24),
-
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: ElevatedButton(
-              onPressed: () => context.goNamed(RoutePath.home),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF5B4FBD),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                elevation: 0,
-              ),
-              child: const Text(
-                'Upgrade to Pro',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white),
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
   Widget _buildFeature(String text, bool isDark) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        children: [
-          Icon(
-            Icons.check,
-            size: 20,
-            color: isDark ? const Color(0xFF5BA896) : Colors.white.withOpacity(0.9),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        // Checkbox Icon - Use assets icon
+        SizedBox(
+          width: 16,
+          height: 16,
+          child: Image.asset(
+            isDark
+                ? 'assets/icons/check_dark.png'
+                : 'assets/icons/check_light.png',
+            width: 16,
+            height: 16,
+            errorBuilder: (context, error, stackTrace) {
+              // Fallback icon
+              return Icon(
+                Icons.check_circle,
+                size: 16,
+                color: isDark ? const Color(0xFF4BB485) : Colors.white,
+              );
+            },
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              text,
-              style: TextStyle(
-                fontSize: 14,
-                color: isDark ? Colors.black87 : Colors.white.withOpacity(0.95),
-                height: 1.4,
-              ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              color: isDark ? const Color(0xFF111928) : Colors.white,
+              fontSize: 16,
+              fontFamily: 'Inter',
+              fontWeight: FontWeight.w400,
+              height: 1.50,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

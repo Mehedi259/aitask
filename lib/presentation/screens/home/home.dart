@@ -1,5 +1,4 @@
 // lib/presentation/screens/home/home.dart
-
 import 'package:flutter/material.dart';
 import 'package:appinio_swiper/appinio_swiper.dart';
 import '../../widgets/custom_navigation/custom_navbar.dart';
@@ -135,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: const CustomNavBar(currentIndex: 0),
+      bottomNavigationBar:  CustomNavBar(currentIndex: 0),
     );
   }
 
@@ -281,9 +280,9 @@ class _HomeScreenState extends State<HomeScreen> {
           right: wp(context, 10),
           child: Container(
             height: hp(context, 2.5),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFB6D9),
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+            decoration: const BoxDecoration(
+              color: Color(0xFFFFB6D9),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
             ),
           ),
         ),
@@ -293,9 +292,9 @@ class _HomeScreenState extends State<HomeScreen> {
           right: wp(context, 2.5),
           child: Container(
             height: hp(context, 2.5),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFF9C4),
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+            decoration: const BoxDecoration(
+              color: Color(0xFFFFF9C4),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
             ),
           ),
         ),

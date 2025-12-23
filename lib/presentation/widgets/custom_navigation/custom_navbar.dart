@@ -15,82 +15,133 @@ class CustomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final horizontalMargin = width * 0.05; // ~20 logical pixels for typical phones
-    final bottomMargin = width * 0.05;
-    final verticalPadding = width * 0.03;
 
     return Container(
-      margin: EdgeInsets.only(
-        left: horizontalMargin,
-        right: horizontalMargin,
-        bottom: bottomMargin,
+      margin: EdgeInsets.symmetric(
+        horizontal: width * 0.05,
+        vertical: width * 0.04,
       ),
-      padding: EdgeInsets.symmetric(vertical: verticalPadding, horizontal: 8),
+      height: 66,
       decoration: BoxDecoration(
-        color: const Color(0xFF2C3E50),
-        borderRadius: BorderRadius.circular(30),
-        boxShadow: [
+        gradient: const LinearGradient(
+          begin: Alignment(0.5, -0.1),
+          end: Alignment(0.5, 1.2),
+          colors: [
+            Color(0xFF272829),
+            Color(0xFF75787B),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(48),
+        border: Border.all(color: const Color(0x33323232)),
+        boxShadow: const [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
+            color: Color(0x28000000),
+            blurRadius: 6,
+            offset: Offset(0, 3),
           ),
         ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildNavItem(context, icon: Icons.home_outlined, selectedIcon: Icons.home, label: 'Home', index: 0, route: RoutePath.home),
-          _buildNavItem(context, icon: Icons.list_alt_outlined, selectedIcon: Icons.list_alt, label: 'Task', index: 1, route: RoutePath.task),
-          _buildNavItem(context, icon: Icons.smart_toy_outlined, selectedIcon: Icons.smart_toy, label: 'Taskbot', index: 2, route: RoutePath.taskBot),
-          _buildNavItem(context, icon: Icons.calendar_today_outlined, selectedIcon: Icons.calendar_today, label: 'Calender', index: 3, route: RoutePath.calendar),
-          _buildNavItem(context, icon: Icons.person_outline, selectedIcon: Icons.person, label: 'Profile', index: 4, route: RoutePath.profile),
+          _navItem(
+            context,
+            index: 0,
+            inactiveIcon: 'assets/icons/homeInActive.png',
+            activeIcon: 'assets/icons/homeActive.png',
+            label: 'Home',
+            route: RoutePath.home,
+          ),
+          _navItem(
+            context,
+            index: 1,
+            inactiveIcon: 'assets/icons/taskInactive.png',
+            activeIcon: 'assets/icons/taskActive.png',
+            label: 'Task',
+            route: RoutePath.task,
+          ),
+          _navItem(
+            context,
+            index: 2,
+            inactiveIcon: 'assets/icons/taskbotInActive.png',
+            activeIcon: 'assets/icons/taskbotActive.png',
+            label: 'Taskbot',
+            route: RoutePath.taskBot,
+          ),
+          _navItem(
+            context,
+            index: 3,
+            inactiveIcon: 'assets/icons/calenderInActive.png',
+            activeIcon: 'assets/icons/calenderActive.png',
+            label: 'Calender',
+            route: RoutePath.calendar,
+          ),
+          _navItem(
+            context,
+            index: 4,
+            inactiveIcon: 'assets/icons/profileInActive.png',
+            activeIcon: 'assets/icons/profileActive.png',
+            label: 'Profile',
+            route: RoutePath.profile,
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildNavItem(
+  Widget _navItem(
       BuildContext context, {
-        required IconData icon,
-        required IconData selectedIcon,
-        required String label,
         required int index,
+        required String inactiveIcon,
+        required String activeIcon,
+        required String label,
         required String route,
       }) {
-    bool isSelected = currentIndex == index;
+    final isActive = currentIndex == index;
 
     return GestureDetector(
       onTap: () {
-        if (!isSelected) {
-          context.goNamed(route);
-        }
+        if (!isActive) context.goNamed(route);
       },
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: isSelected ? 16 : 12,
-          vertical: 8,
-        ),
-        decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF5BA896) : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              isSelected ? selectedIcon : icon,
-              size: 24,
-              color: isSelected ? Colors.white : Colors.grey[400],
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        width: isActive ? 84 : 24,
+        height: isActive ? 50 : 24,
+        padding: isActive
+            ? const EdgeInsets.symmetric(vertical: 5)
+            : EdgeInsets.zero,
+        decoration: isActive
+            ? BoxDecoration(
+          color: const Color(0xFF323232),
+          borderRadius: BorderRadius.circular(29),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x28000000),
+              blurRadius: 6,
+              offset: Offset(0, 3),
             ),
-            if (isSelected) ...[
-              const SizedBox(width: 8),
+          ],
+        )
+            : null,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              isActive ? activeIcon : inactiveIcon,
+              width: 24,
+              height: 24,
+              fit: BoxFit.contain,
+            ),
+            if (isActive) ...[
+              const SizedBox(height: 4),
               Text(
                 label,
                 style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: Color(0xFF4CB588),
+                  fontSize: 10,
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w400,
+                  height: 1.05,
                 ),
               ),
             ],
